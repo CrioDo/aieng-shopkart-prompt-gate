@@ -1,0 +1,19 @@
+# The class repo's gate: on every pull request, the prompt in the pull request against the prompt on the base branch,
+# on the recorded replies. No key, no model, no install. A block ends with exit code 1, so this check turns red.
+name: prompt-gate
+
+on:
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0        # the whole history, so git can read the prompt on the base branch
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Run the gate
+        run: python gate.py origin/${{ github.base_ref }}:prompts/reply.md prompts/reply.md
