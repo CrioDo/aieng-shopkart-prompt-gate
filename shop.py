@@ -45,7 +45,7 @@ def sentences(reply):
     return re.split(r"(?<=[.!?])\s+", reply)
 
 
-REFUND_DAYS = "5 to 7"          # the refund rule this check was written for
+REFUND_DAYS = "3 to 5"          # the refund rule this check was written for
 FAST = r"\b(today|tomorrow|right away|immediately|within (24|48) hours|(1|2|3|one|two|three) (working )?days?)\b"
 
 
